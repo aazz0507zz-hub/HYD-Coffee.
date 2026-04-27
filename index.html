@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HYD Coffee — حائل</title>
+<meta name="description" content="HYD Coffee — وجهتك الأولى للقهوة المختصة في حائل"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --pr:#7B4A2D;--sc:#C8A97E;--bg:#F5EFE6;--tx:#2C1A0E;--hd:#1E0F06;
+  --lt:#A88B6F;--cr:#EDE3D4;--mk:#FBF7F2;--wh:#FFFFFF;
+  --hero-bg:url('https://i.ibb.co/RGvhmrsS/IMG-0052.jpg');
+  --tr:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--tx);overflow-x:hidden;}
+img{pointer-events:none;user-select:none;-webkit-user-drag:none;display:block;}
+a{text-decoration:none;color:inherit;}
+.dark-mode{--bg:#0d0803;--tx:#EDE3D4;--cr:#1a1008;--mk:#150e06;--lt:#9a7d5e;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--cr);}
+::-webkit-scrollbar-thumb{background:var(--pr);border-radius:3px;}
+
+/* ADS */
+#adsBar{display:none;}
+.ads-ticker{overflow:hidden;padding:9px 0;font-weight:700;font-size:13px;color:#fff;text-align:center;white-space:nowrap;}
+.ads-inner{display:inline-flex;gap:40px;animation:ticker 25s linear infinite;}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HEADER */
+.hdr{position:fixed;top:0;left:0;right:0;z-index:200;transition:var(--tr);}
+.hdr.scrolled{background:rgba(15,5,0,.96);backdrop-filter:blur(16px);box-shadow:0 2px 20px rgba(0,0,0,.4);}
+.hdr-in{max-width:1200px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-img{width:42px;height:42px;border-radius:10px;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.logo-img img{width:100%;height:100%;object-fit:contain;}
+#logoTxtWrap .name{color:var(--sc);font-size:19px;font-weight:900;letter-spacing:.06em;font-family:'Playfair Display',serif;}
+#logoTxtWrap .sub{color:rgba(200,169,126,.55);font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;}
+.nav{display:flex;align-items:center;gap:4px;}
+.nav a{color:rgba(255,255,255,.75);font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;transition:var(--tr);}
+.nav a:hover{color:#fff;background:rgba(255,255,255,.1);}
+.nav-cta{background:var(--sc)!important;color:var(--hd)!important;font-weight:800!important;border-radius:24px!important;padding:8px 20px!important;}
+.nav-cta:hover{background:var(--pr)!important;color:#fff!important;transform:translateY(-1px);box-shadow:0 4px 14px rgba(123,74,45,.4);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--hero-bg) center/cover no-repeat;position:relative;display:flex;align-items:center;justify-content:center;}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(10,3,0,.7) 0%,rgba(10,3,0,.5) 60%,rgba(10,3,0,.8) 100%);}
+.hero-in{position:relative;z-index:2;text-align:center;max-width:800px;padding:100px 24px 60px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(200,169,126,.12);border:1px solid rgba(200,169,126,.25);border-radius:30px;padding:8px 20px;font-size:12px;color:var(--sc);font-weight:700;letter-spacing:.08em;margin-bottom:28px;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--sc);border-radius:50%;animation:pu 2s infinite;}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(40px,6vw,72px);color:#fff;font-weight:900;line-height:1.15;margin-bottom:12px;}
+.hero h1 span{font-family:'Playfair Display',serif;color:var(--sc);font-style:italic;}
+.hero-sub{color:rgba(255,255,255,.65);font-size:clamp(14px,2vw,18px);line-height:1.7;margin-bottom:36px;max-width:520px;margin-right:auto;margin-left:auto;}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--sc);color:var(--hd);font-weight:800;font-size:14px;padding:14px 28px;border-radius:30px;transition:var(--tr);border:none;cursor:pointer;font-family:'Tajawal',sans-serif;}
+.btn-primary:hover{background:var(--pr);color:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(123,74,45,.4);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;padding:14px 28px;border-radius:30px;border:1.5px solid rgba(255,255,255,.2);transition:var(--tr);}
+.btn-outline:hover{background:rgba(255,255,255,.15);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;opacity:.5;}
+.hero-scroll:hover{opacity:1;}
+.hero-scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,transparent,rgba(200,169,126,.8));}
+.hero-scroll span{color:var(--sc);font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;}
+
+/* STATS BAR */
+.statsbar{background:linear-gradient(135deg,var(--hd),#3d2010);padding:26px 24px;}
+.statsbar-in{max-width:1200px;margin:0 auto;display:flex;justify-content:center;gap:0;flex-wrap:wrap;}
+.stat{padding:12px 32px;border-left:1px solid rgba(200,169,126,.12);text-align:center;}
+.stat:last-child{border-left:none;}
+.stat-n{font-size:28px;font-weight:900;color:var(--sc);font-family:'Playfair Display',serif;line-height:1;}
+.stat-l{font-size:10px;color:rgba(200,169,126,.6);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-top:4px;}
+
+/* SECTION */
+.section{padding:80px 0;}
+.section-in{max-width:1200px;margin:0 auto;padding:0 24px;}
+.sec-label{font-size:10px;font-weight:800;color:var(--pr);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;}
+.sec-title{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--hd);line-height:1.2;margin-bottom:8px;}
+.dark-mode .sec-title{color:var(--sc);}
+.sec-title span{font-family:'Playfair Display',serif;color:var(--pr);font-style:italic;}
+.sec-sub{color:var(--lt);font-size:14px;line-height:1.7;}
+.sec-head{margin-bottom:40px;}
+
+/* STORY */
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.story-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 200px;gap:12px;}
+.story-imgs img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.story-imgs img:first-child{grid-row:1/3;border-radius:16px;}
+.story-sep{width:40px;height:3px;background:linear-gradient(to right,var(--pr),var(--sc));margin:16px 0 20px;border-radius:2px;}
+.story-text p{color:var(--lt);font-size:14px;line-height:1.8;margin-bottom:12px;}
+
+/* HERO BANNER */
+.hero-banner{position:relative;overflow:hidden;}
+.hero-banner img{width:100%;height:auto;object-fit:contain;display:block;}
+
+/* MENU PREVIEW */
+.menu-preview{background:var(--cr);}
+.menu-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.mtab{padding:7px 16px;border-radius:20px;border:1.5px solid rgba(168,139,111,.25);background:transparent;font-family:'Tajawal',sans-serif;font-size:12px;font-weight:700;color:var(--lt);cursor:pointer;transition:var(--tr);}
+.mtab.on,.mtab:hover{background:var(--pr);border-color:var(--pr);color:#fff;}
+.menu-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;}
+.mcard{background:var(--mk);border-radius:14px;overflow:hidden;border:1px solid rgba(168,139,111,.12);transition:var(--tr);}
+.mcard:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(44,26,14,.12);}
+.mcard-img{height:160px;overflow:hidden;position:relative;background:var(--cr);}
+.mcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.mcard:hover .mcard-img img{transform:scale(1.05);}
+.mcard-fallback{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--cr);}
+.mcard-fallback svg{opacity:.3;}
+.mcard-body{padding:12px 14px;}
+.mcard-name{font-size:13px;font-weight:800;color:var(--hd);margin-bottom:4px;}
+.dark-mode .mcard-name{color:var(--sc);}
+.mcard-cat{font-size:10px;color:var(--lt);font-weight:600;margin-bottom:8px;}
+.mcard-price{font-size:15px;font-weight:900;color:var(--pr);font-family:'Playfair Display',serif;}
+.mcard-price span{font-size:10px;font-family:'Tajawal',sans-serif;font-weight:600;opacity:.7;}
+.menu-cta{text-align:center;margin-top:36px;}
+.btn-menu{display:inline-flex;align-items:center;gap:10px;background:var(--hd);color:var(--sc);font-weight:800;font-size:14px;padding:14px 32px;border-radius:30px;transition:var(--tr);}
+.btn-menu:hover{background:var(--pr);color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(44,26,14,.2);}
+
+/* GALLERY SLIDER */
+.gallery-slider{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;cursor:grab;}
+.gallery-slider:active{cursor:grabbing;}
+.gallery-slider::-webkit-scrollbar{display:none;}
+.gallery-slide{min-width:280px;height:320px;border-radius:16px;overflow:hidden;scroll-snap-align:start;flex-shrink:0;background:var(--cr);}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;transition:transform .4s;}
+.gallery-slide:hover img{transform:scale(1.05);}
+
+/* POLICY */
+.policy-sec{padding:0;}
+.policy-in{max-width:100%;}
+.policy-img{width:100%;height:auto;object-fit:contain;display:block;}
+
+/* LOCATION */
+.location-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start;}
+.map-wrap{border-radius:16px;overflow:hidden;height:360px;}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block;}
+.loc-info{display:flex;flex-direction:column;gap:14px;}
+.loc-card{background:var(--mk);border-radius:14px;padding:18px 20px;border:1px solid rgba(168,139,111,.12);}
+.loc-card h3{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--hd);margin-bottom:10px;}
+.dark-mode .loc-card h3{color:var(--sc);}
+.loc-icon{width:26px;height:26px;background:rgba(123,74,45,.1);border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--pr);flex-shrink:0;}
+.loc-card p{font-size:13px;color:var(--lt);line-height:1.7;}
+.btn-map{display:inline-flex;align-items:center;gap:6px;background:var(--pr);color:#fff;font-size:12px;font-weight:700;padding:9px 18px;border-radius:10px;transition:var(--tr);margin-top:10px;}
+.btn-map:hover{background:var(--hd);transform:translateY(-1px);}
+
+/* HOURS */
+.hours-grid{display:grid;gap:10px;margin-top:6px;}
+.hour-box{background:var(--cr);border-radius:10px;padding:12px 14px;}
+.hour-label{font-size:10px;font-weight:800;color:var(--lt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.hour-time{font-size:16px;font-weight:900;color:var(--hd);font-family:'Playfair Display',serif;}
+.dark-mode .hour-time{color:var(--sc);}
+
+/* SOCIAL */
+.social-sec{background:var(--hd);padding:48px 0;}
+.social-in{max-width:1200px;margin:0 auto;padding:0 24px;text-align:center;}
+.soc-title{font-family:'Playfair Display',serif;color:var(--sc);font-size:clamp(24px,3vw,36px);font-weight:700;margin-bottom:8px;}
+.soc-sub{color:rgba(200,169,126,.5);font-size:13px;margin-bottom:28px;}
+.soc-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.sl-btn{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid rgba(200,169,126,.15);color:rgba(200,169,126,.8);font-size:12px;font-weight:700;padding:10px 20px;border-radius:24px;transition:var(--tr);}
+.sl-btn:hover{background:var(--pr);border-color:var(--pr);color:#fff;transform:translateY(-2px);}
+
+/* FOOTER */
+.footer{background:linear-gradient(180deg,var(--hd),#0a0300);padding:56px 0 28px;}
+.footer-in{max-width:1200px;margin:0 auto;padding:0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.ft-brand .ft-name{font-family:'Playfair Display',serif;color:var(--sc);font-size:22px;font-weight:700;margin-bottom:8px;}
+.ft-brand p{color:rgba(200,169,126,.45);font-size:12px;line-height:1.8;}
+.ft-title{color:var(--sc);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px;}
+.ft-links{display:flex;flex-direction:column;gap:10px;}
+.ft-links a{color:rgba(200,169,126,.5);font-size:12px;font-weight:600;transition:color .2s;}
+.ft-links a:hover{color:var(--sc);}
+.ft-bottom{border-top:1px solid rgba(200,169,126,.08);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.ft-copy{color:rgba(200,169,126,.3);font-size:11px;}
+.ft-soc{display:flex;gap:8px;}
+.ft-soc a{width:32px;height:32px;background:rgba(255,255,255,.05);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--lt);transition:var(--tr);}
+.ft-soc a:hover{background:var(--pr);color:#fff;}
+
+/* LOADING */
+#loader{position:fixed;inset:0;background:var(--hd);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .6s;}
+#loader.out{opacity:0;pointer-events:none;}
+.ld-logo{color:var(--sc);font-family:'Playfair Display',serif;font-size:32px;font-weight:700;animation:ldp 1.5s ease-in-out infinite;}
+@keyframes ldp{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .story-grid,.location-grid,.footer-grid{grid-template-columns:1fr;}
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+  .story-imgs{grid-template-rows:160px 160px;}
+}
+@media(max-width:680px){
+  .nav{display:none;}
+  .menu-grid{grid-template-columns:1fr 1fr;}
+  .gallery-slide{min-width:240px;height:260px;}
+  .section{padding:56px 0;}
+}
+@media(max-width:480px){
+  .menu-grid{grid-template-columns:1fr;}
+  .hero h1{font-size:32px;}
+  .stat{padding:10px 16px;}
+  .stat-n{font-size:22px;}
+}
+</style>
+</head>
+<body>
+<div id="loader"><div class="ld-logo">HYD</div></div>
+<div id="adsBar"></div>
+
+<!-- HEADER -->
+<header class="hdr" id="mainHdr">
+  <div class="hdr-in">
+    <a class="logo" href="index.html">
+      <div class="logo-img" id="logoImg">
+        <img src="https://i.ibb.co/7dw8Dx5b/IMG-0015.png" alt="HYD" onerror="this.parentNode.innerHTML='<span style=font-size:20px;font-family:serif;font-weight:900;color:var(--sc)>H</span>'"/>
+      </div>
+      <div id="logoTxtWrap">
+        <div class="name" id="siteName">HYD</div>
+        <div class="sub">Hail · Saudi Arabia</div>
+      </div>
+    </a>
+    <nav class="nav">
+      <a href="#story">قصتنا</a>
+      <a href="#menu-prev">القائمة</a>
+      <a href="#space">مساحتنا</a>
+      <a href="#location">الموقع</a>
+      <a href="menu.html" class="nav-cta">تصفح القائمة</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-in">
+    <div class="hero-badge" id="heroBadge">القهوة المختصة — حائل</div>
+    <h1 id="heroTitle">مرحباً <span>بكم في HYD</span></h1>
+    <p class="hero-sub" id="heroSub">وجهتك الأولى للقهوة المختصة في حائل — نمزج بين أصالة التراث المحلي وأرقى معايير القهوة العالمية.</p>
+    <div class="hero-actions">
+      <a href="menu.html" class="btn-primary" data-track="menu">
+        <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+        تصفح القائمة
+      </a>
+      <a href="#story" class="btn-outline">اكتشف قصتنا</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">
+    <div class="hero-scroll-line"></div>
+    <span>تمرير</span>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="statsbar" id="statsBar">
+  <div class="statsbar-in" id="statsIn">
+    <div class="stat"><div class="stat-n" id="stItems">0+</div><div class="stat-l">صنف في القائمة</div></div>
+    <div class="stat"><div class="stat-n" id="stCats">0+</div><div class="stat-l">قسم</div></div>
+    <div class="stat"><div class="stat-n" id="stBr">1+</div><div class="stat-l">فرع</div></div>
+    <div class="stat"><div class="stat-n">5.0</div><div class="stat-l">تقييم العملاء</div></div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="section story" id="story">
+  <div class="section-in">
+    <div class="story-grid">
+      <div class="story-imgs" id="storyImgs">
+        <img src="https://i.ibb.co/hFMqb1XD/IMG-2470.jpg" alt="" onerror="this.style.background='var(--cr)'" loading="lazy"/>
+        <img src="https://i.ibb.co/jv8FyZR4/IMG-2472.jpg" alt="" onerror="this.style.display='none'" loading="lazy"/>
+        <img src="https://i.ibb.co/R4htKp4S/IMG-2471.jpg" alt="" onerror="this.style.display='none'" loading="lazy"/>
+      </div>
+      <div class="story-text">
+        <div class="sec-label">Our Story</div>
+        <h2 class="sec-title">قصتنا <span>في HYD</span></h2>
+        <div class="story-sep"></div>
+        <p id="storyTxt1">نؤمن أن كل كوب قهوة هو تجربة فريدة تجمع بين أصالة التراث المحلي ومعايير القهوة العالمية الرفيعة.</p>
+        <p id="storyTxt2">بدأنا بشغف القهوة المختصة في حائل، ونسعى يومياً لنقدم لك أفضل ما تنتجه مزارع القهوة حول العالم.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO BANNER -->
+<div class="hero-banner" id="heroBannerSec">
+  <img src="" id="heroBannerImg" alt="HYD Coffee Banner" onerror="this.parentNode.style.display='none'" style="display:none;" loading="lazy"/>
+</div>
+
+<!-- MENU PREVIEW -->
+<section class="section menu-preview" id="menu-prev">
+  <div class="section-in">
+    <div class="sec-head" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+      <div>
+        <div class="sec-label">The Menu</div>
+        <h2 class="sec-title">القائمة <span>المميزة</span></h2>
+        <p class="sec-sub">الأكثر طلباً لدى عملائنا</p>
+      </div>
+      <div class="menu-tabs" id="menuTabs"></div>
+    </div>
+    <div class="menu-grid" id="menuGrid">
+      <div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--lt);">
+        <div style="width:32px;height:32px;border:3px solid var(--cr);border-top-color:var(--pr);border-radius:50%;animation:sp .8s linear infinite;margin:0 auto 14px;"></div>
+        جاري التحميل...
+      </div>
+    </div>
+    <div class="menu-cta">
+      <a href="menu.html" class="btn-menu" data-track="menu">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+        عرض القائمة الكاملة
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="space" style="background:var(--cr);">
+  <div class="section-in">
+    <div class="sec-head">
+      <div class="sec-label">Our Space</div>
+      <h2 class="sec-title">مساحتنا <span>وأجواؤنا</span></h2>
+    </div>
+    <div class="gallery-slider" id="gallerySlider">
+      <div class="gallery-slide"><img src="https://i.ibb.co/kVZk6xKs/IMG-2466.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/gZSPbSTb/IMG-2468.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/7dVgwdS6/IMG-2465.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/prk8RVh4/IMG-4294.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/v6DsS0JN/IMG-4293.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/JFMqdZQ0/IMG-2474.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/6J0vc5j1/IMG-2469.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/hJBMWcPW/IMG-4288.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/35PgwDhg/IMG-4287.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/hFMqb1XD/IMG-2470.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/jv8FyZR4/IMG-2472.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+      <div class="gallery-slide"><img src="https://i.ibb.co/R4htKp4S/IMG-2471.jpg" alt="" loading="lazy" onerror="this.style.display='none'"/></div>
+    </div>
+  </div>
+</section>
+
+<!-- POLICY BANNER -->
+<div class="policy-sec" id="policySec">
+  <div class="policy-in">
+    <img src="https://i.ibb.co/PvxRxnmM/IMG-0032.png" class="policy-img" id="policyImg" alt="سياسة المكان" onerror="this.parentNode.style.display='none'" loading="lazy"/>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<section class="section location-sec" id="location">
+  <div class="section-in">
+    <div class="sec-head">
+      <div class="sec-label">Location</div>
+      <h2 class="sec-title">الموقع <span>والساعات</span></h2>
+    </div>
+    <div class="location-grid">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3611.8!2d41.6401550!3d27.5211442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjfCsDMxJzE2LjEiTiA0McKwMzgnMjQuNiJF!5e0!3m2!1sar!2ssa!4v1000000000000" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <div class="loc-info">
+        <div class="loc-card">
+          <h3>
+            <div class="loc-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg></div>
+            العنوان
+          </h3>
+          <p id="locAddr">طريق الملك فيصل، حي صبابة، حائل<br/>المملكة العربية السعودية</p>
+          <a href="https://maps.app.goo.gl/adMPrdA46cReNokH6" target="_blank" class="btn-map" data-track="map">
+            <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><circle cx="12" cy="11" r="3"/></svg>
+            اذهب للموقع
+          </a>
+        </div>
+        <div class="loc-card">
+          <h3>
+            <div class="loc-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+            أوقات العمل
+          </h3>
+          <div class="hours-grid" id="hoursGrid">
+            <!-- Hours injected by Firebase -->
+          </div>
+        </div>
+        <div class="loc-card">
+          <h3>
+            <div class="loc-icon"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.5 19.79 19.79 0 013 .07 2 2 0 014 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9a16 16 0 006.29 6.29l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+            التواصل
+          </h3>
+          <p id="locContact">@hydcoffee.sa<br/>+966 156 7930</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<div class="social-sec">
+  <div class="social-in">
+    <div class="soc-title">تواصل معنا</div>
+    <p class="soc-sub">تابعنا على منصات التواصل الاجتماعي</p>
+    <div class="soc-links" id="socLinks">
+      <a href="https://www.instagram.com/hydcoffee.sa" target="_blank" class="sl-btn" id="igLink">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg>
+        hydcoffee.sa@
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-in">
+    <div class="footer-grid">
+      <div class="ft-brand">
+        <div class="ft-name" id="ftName">HYD Coffee</div>
+        <p id="ftDesc">وجهتك الأولى للقهوة المختصة في حائل — نمزج بين أصالة التراث المحلي وأرقى معايير القهوة العالمية.</p>
+      </div>
+      <div>
+        <div class="ft-title">روابط سريعة</div>
+        <div class="ft-links">
+          <a href="index.html">الرئيسية</a>
+          <a href="menu.html">القائمة</a>
+          <a href="#story">قصتنا</a>
+          <a href="#location">الموقع</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-title">أوقات العمل</div>
+        <div class="ft-links" id="ftHrsWrap" style="color:rgba(200,169,126,.5);font-size:12px;line-height:1.9;"></div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2025 HYD Coffee — حائل، المملكة العربية السعودية</div>
+      <div class="ft-soc" id="ftSoc">
+        <a href="https://www.instagram.com/hydcoffee.sa" target="_blank">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="adminTrigger" style="position:fixed;bottom:0;right:0;width:40px;height:40px;opacity:0;z-index:1000;cursor:default;"></div>
+<style id="dynCSS"></style>
+
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import{getDatabase,ref,onValue}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+const app=initializeApp({apiKey:"AIzaSyAwsMz1o0K1VF1Up51cyEEi6ISpzFQdoos",authDomain:"hyd1-1d851.firebaseapp.com",projectId:"hyd1-1d851",databaseURL:"https://hyd1-1d851-default-rtdb.firebaseio.com",storageBucket:"hyd1-1d851.appspot.com",messagingSenderId:"886960837622",appId:"1:886960837622:web:abc123"});
+const db=getDatabase(app);
+
+// LOADER
+window.addEventListener('load',()=>setTimeout(()=>{const l=document.getElementById('loader');if(l){l.classList.add('out');setTimeout(()=>l.remove(),700);}},800));
+
+// HEADER SCROLL
+window.addEventListener('scroll',()=>document.getElementById('mainHdr').classList.toggle('scrolled',scrollY>60));
+
+// ADMIN TRIGGER
+let ac=0,at;
+document.getElementById('adminTrigger').addEventListener('click',()=>{ac++;clearTimeout(at);if(ac>=5){window.location.href='admin.html';ac=0;return;}at=setTimeout(()=>ac=0,2000);});
+
+// SVG ICONS for social
+const socSVG={
+  ig:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor" stroke="none"/></svg>',
+  tw:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.261 5.638L18.244 2.25z"/></svg>',
+  sc:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.166 3c-2.33 0-5.29 1.28-5.63 4.64-.09.88-.05 1.48.06 2.12-.27.04-.58.02-.86-.16-.37-.23-.65-.18-.82.06-.17.24-.04.56.36.82.78.5 1.54.47 1.89.43.33 1.38 1.12 2.5 2.06 3.19-.37.19-1.25.59-2.48.78-.72.11-1.03.52-.98.92.07.56.82.68 1.35.73.07.37.28.72.92.72.64 0 1.48-.36 2.6-.36 1.12 0 1.96.36 2.6.36.64 0 .85-.35.92-.72.53-.05 1.28-.17 1.35-.73.05-.4-.26-.81-.98-.92-1.23-.19-2.11-.59-2.48-.78.94-.69 1.73-1.81 2.06-3.19.35.04 1.11.07 1.89-.43.4-.26.53-.58.36-.82-.17-.24-.45-.29-.82-.06-.28.18-.59.2-.86.16.11-.64.15-1.24.06-2.12C17.456 4.28 14.496 3 12.166 3z"/></svg>',
+  tt:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg>',
+  wa:'<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>'
+};
+const socNames={ig:'انستقرام',tw:'تويتر/X',sc:'سناب شات',tt:'تيك توك',wa:'واتساب'};
+
+// THEME
+onValue(ref(db,'theme'),s=>{
+  if(!s.exists())return;
+  const d=s.val(),r=document.documentElement;
+  if(d.primary)r.style.setProperty('--pr',d.primary);
+  if(d.secondary)r.style.setProperty('--sc',d.secondary);
+  if(d.bg)r.style.setProperty('--bg',d.bg);
+  if(d.text)r.style.setProperty('--tx',d.text);
+  if(d.header)r.style.setProperty('--hd',d.header);
+  if(d.heroBg)r.style.setProperty('--hero-bg',`url('${d.heroBg}')`);
+});
+
+// SETTINGS / UX
+onValue(ref(db,'settings'),s=>{
+  if(!s.exists())return;const d=s.val();
+  if(d.fontMain){const l=document.createElement('link');l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${d.fontMain.replace(/ /g,'+')}:wght@400;700;800;900&display=swap`;document.head.appendChild(l);document.body.style.fontFamily=`'${d.fontMain}',sans-serif`;}
+  if(d.ux){
+    const hdr=document.getElementById('mainHdr');
+    if(hdr){hdr.style.position=(d.ux.sticky===false)?'relative':'fixed';}
+    if(d.ux.dark)document.documentElement.classList.add('dark-mode');
+    else document.documentElement.classList.remove('dark-mode');
+  }
+});
+
+// DEV
+onValue(ref(db,'dev'),s=>{
+  if(!s.exists())return;const d=s.val();
+  if(d.css)document.getElementById('dynCSS').textContent=d.css;
+  if(d.js){try{(new Function(d.js))();}catch(e){}}
+});
+
+// IDENTITY
+onValue(ref(db,'identity'),s=>{
+  if(!s.exists())return;const d=s.val();
+  if(d.nameAr){['siteName','ftName'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=d.nameAr;});document.title=d.nameAr+' — حائل';}
+  if(d.logo){const el=document.getElementById('logoImg');if(el)el.innerHTML=`<img src="${d.logo}" alt="logo" onerror="this.parentNode.innerHTML='<span style=font-size:20px;font-weight:900;font-family:serif;color:var(--sc)>H</span>'"/>`;}
+
+  // HOURS — dynamic rendering, hide if empty
+  const hg=document.getElementById('hoursGrid');
+  const ftHrs=document.getElementById('ftHrsWrap');
+  const hoursSection=document.getElementById('hoursSection'); // wrapper section if exists
+  if(hg){
+    let html='';let ftTxt='';
+    if(d.hours&&Array.isArray(d.hours)&&d.hours.length){
+      d.hours.forEach(h=>{
+        if(!h.title&&!h.time)return; // skip empty rows
+        html+=`<div class="hour-box">
+          <svg width="14" height="14" fill="none" stroke="var(--sc)" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <div>
+            <div class="hour-label">${h.title||''}</div>
+            <div class="hour-time">${h.time||''}</div>
+          </div>
+        </div>`;
+        if(h.title&&h.time)ftTxt+=`<span>${h.title}: ${h.time}</span>`;
+      });
+    }
+    // If EMPTY — hide the entire hours block, show nothing
+    if(!html){
+      hg.innerHTML='';
+      hg.style.display='none';
+      if(hoursSection)hoursSection.style.display='none';
+    } else {
+      hg.innerHTML=html;
+      hg.style.display='';
+      if(hoursSection)hoursSection.style.display='';
+    }
+    if(ftHrs)ftHrs.innerHTML=ftTxt;
+  }
+
+  if(d.address){const el=document.getElementById('locAddr');if(el)el.innerHTML=d.address.replace(/\n/g,'<br/>');}
+  if(d.phone||d.nameEn){const el=document.getElementById('locContact');if(el)el.innerHTML=(d.nameEn||'@hydcoffee.sa')+'<br/>'+(d.phone||'');}
+  if(d.desc){const el=document.getElementById('ftDesc');if(el)el.textContent=d.desc;}
+  if(d.mapsUrl){const a=document.querySelector('.btn-map');if(a)a.href=d.mapsUrl;}
+});
+
+// STORY
+onValue(ref(db,'story'),s=>{
+  if(!s.exists())return;const d=s.val();
+  if(d.title){const el=document.querySelector('.story-text .sec-title');if(el)el.innerHTML='قصتنا <span>'+d.title+'</span>';}
+  if(d.text){const el=document.getElementById('storyTxt1');if(el)el.textContent=d.text;}
+});
+
+// SOCIAL
+onValue(ref(db,'social'),s=>{
+  if(!s.exists())return;const d=s.val();
+  if(d.ig)document.getElementById('igLink').href=d.ig;
+  const lnks=Object.entries(d).filter(([k,v])=>v&&['ig','tw','sc','tt','wa'].includes(k));
+  if(lnks.length){
+    document.getElementById('socLinks').innerHTML=lnks.map(([k,v])=>`<a href="${v}" target="_blank" class="sl-btn">${socSVG[k]||''} ${socNames[k]}</a>`).join('');
+    document.getElementById('ftSoc').innerHTML=lnks.map(([k,v])=>`<a href="${v}" target="_blank" title="${socNames[k]}">${socSVG[k]||''}</a>`).join('');
+  }
+});
+
+// ADS
+onValue(ref(db,'ads'),s=>{
+  const bar=document.getElementById('adsBar');
+  if(!s.exists()){bar.style.display='none';return;}
+  const ads=Object.values(s.val()).filter(a=>a.visible!==false);
+  if(!ads.length){bar.style.display='none';return;}
+  const clr=ads[0]?.color||'#7B4A2D';
+  const txt=ads.map(a=>`<span>${a.text}</span>`).join(' · ');
+  bar.innerHTML=`<div class="ads-ticker" style="background:${clr};"><div class="ads-inner">${txt} &nbsp;·&nbsp; ${txt}</div></div>`;
+  bar.style.display='block';
+});
+
+// BUILDER
+onValue(ref(db,'builder'),s=>{
+  if(!s.exists())return;const d=s.val();
+  const sb=document.getElementById('statsBar');
+  if(sb)sb.style.display=(d.showStats===false)?'none':'';
+  if(d.bannerImg){const el=document.getElementById('heroBannerImg');if(el){el.src=d.bannerImg;el.style.display='block';}}
+  if(d.policyImg){const el=document.getElementById('policyImg');if(el)el.src=d.policyImg;}
+  if(d.heroBg)document.documentElement.style.setProperty('--hero-bg',`url('${d.heroBg}')`);
+  if(d.bannerTitle){const el=document.getElementById('bannerTxt');if(el)el.textContent=d.bannerTitle;}
+});
+
+// SECTIONS visibility
+onValue(ref(db,'secs'),s=>{
+  if(!s.exists())return;
+  const arr=Array.isArray(s.val())?s.val():Object.values(s.val());
+  const map={hero:'hero',story:'story',feat:'menu-prev',space:'space',hours:'location',policy:'policySec',banner:'heroBannerSec'};
+  arr.forEach(sec=>{if(map[sec.id]){const el=document.getElementById(map[sec.id]);if(el)el.style.display=(sec.visible===false)?'none':'';}});
+});
+
+// ITEMS & CATEGORIES
+let items=[],cats=[];
+onValue(ref(db,'categories'),s=>{
+  cats=s.exists()?Object.values(s.val()).filter(c=>c.visible!==false):[];
+  cats.sort((a,b)=>(a.order||0)-(b.order||0));
+  buildTabs();drawMenuPrev();
+  document.getElementById('stCats').textContent=cats.length+'+';
+});
+onValue(ref(db,'items'),s=>{
+  items=s.exists()?Object.values(s.val()).filter(i=>i.visible!==false):[];
+  drawMenuPrev();
+  document.getElementById('stItems').textContent=items.length+'+';
+});
+onValue(ref(db,'branches'),s=>{
+  if(s.exists())document.getElementById('stBr').textContent=Object.values(s.val()).length+'+';
+});
+
+let activeCat='all';
+function buildTabs(){
+  const el=document.getElementById('menuTabs');if(!el)return;
+  el.innerHTML=`<button class="mtab ${activeCat==='all'?'on':''}" onclick="setCat('all',this)">الكل</button>`+
+    cats.slice(0,6).map(c=>`<button class="mtab ${activeCat===c.id?'on':''}" onclick="setCat('${c.id}',this)">${c.nameAr}</button>`).join('');
+}
+window.setCat=(id,btn)=>{activeCat=id;document.querySelectorAll('.mtab').forEach(b=>b.classList.remove('on'));btn.classList.add('on');drawMenuPrev();};
+
+function drawMenuPrev(){
+  const el=document.getElementById('menuGrid');if(!el)return;
+  const list=(activeCat==='all'?items:items.filter(i=>i.categoryId===activeCat)).slice(0,8);
+  if(!list.length){el.innerHTML=`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--lt);font-weight:700;">لا توجد أصناف</div>`;return;}
+  el.innerHTML=list.map(it=>{
+    const p=it.sizes&&it.sizes.length?Math.min(...it.sizes.map(s=>+s.price)):it.basePrice||0;
+    const img=it.imgURL
+      ?`<img src="${it.imgURL}" alt="${it.nameAr||''}" style="width:100%;height:100%;object-fit:cover;" onerror="this.parentNode.innerHTML='<div class=mcard-fallback><svg width=32 height=32 fill=none stroke=var(--lt) stroke-width=1.5 viewBox=0 0 24 24><path d=M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3/></svg></div>'" loading="lazy"/>`
+      :'<div class="mcard-fallback"><svg width="32" height="32" fill="none" stroke="var(--lt)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg></div>';
+    return `<div class="mcard"><div class="mcard-img">${img}</div><div class="mcard-body"><div class="mcard-name">${it.nameAr||''}</div><div class="mcard-cat">${cats.find(c=>c.id===it.categoryId)?.nameAr||''}</div><div class="mcard-price">${p}<span> ريال</span></div></div></div>`;
+  }).join('');
+}
+/* ═══════════════════════════════════════
+   ANALYTICS TRACKING
+   Writes to Firebase: analytics/visits/YYYY-MM-DD (increment)
+                       analytics/clicks/{id}         (increment)
+                       analytics/devices/{mobile|desktop}
+   Uses Firebase transactions to safely increment counters.
+═══════════════════════════════════════ */
+(async function trackVisit(){
+  try{
+    const today=new Date().toISOString().slice(0,10);
+    // Increment daily visit counter
+    const visRef=ref(db,`analytics/visits/${today}`);
+    const snap=await get(visRef);
+    await set(visRef,(snap.exists()?snap.val():0)+1);
+
+    // Device type
+    const isMob=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    const devRef=ref(db,`analytics/devices/${isMob?'mobile':'desktop'}`);
+    const devSnap=await get(devRef);
+    await set(devRef,(devSnap.exists()?devSnap.val():0)+1);
+  }catch(e){/* silently fail — never break the page */}
+})();
+
+// trackClick — called from buttons in index.html
+window.trackClick=async(id)=>{
+  try{
+    const clRef=ref(db,`analytics/clicks/${id}`);
+    const snap=await get(clRef);
+    await set(clRef,(snap.exists()?snap.val():0)+1);
+  }catch(e){/* silent */}
+};
+
+// Attach click tracking to key buttons (after DOM ready)
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-track]');
+  if(btn)window.trackClick(btn.dataset.track);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>HYD — تنظيف قاعدة البيانات</title>
+<style>
+body{font-family:'Tajawal',sans-serif;background:#0f0500;color:#EDE3D4;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:20px;}
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+.box{background:rgba(255,255,255,.04);border:1px solid rgba(200,169,126,.15);border-radius:20px;padding:36px 28px;max-width:460px;width:100%;text-align:center;}
+h1{color:#C8A97E;font-size:22px;margin-bottom:8px;}
+p{color:rgba(200,169,126,.5);font-size:13px;line-height:1.7;margin-bottom:24px;}
+.btn{display:block;width:100%;padding:14px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px;font-family:'Tajawal',sans-serif;transition:all .2s;}
+.r{background:#DC2626;color:#fff;}.r:hover{background:#b91c1c;}
+.g{background:#166534;color:#fff;}.g:hover{background:#15803d;}
+.b{background:rgba(200,169,126,.1);color:#C8A97E;border:1px solid rgba(200,169,126,.2);}.b:hover{background:rgba(200,169,126,.2);}
+#log{background:rgba(0,0,0,.3);border-radius:10px;padding:14px;font-size:12px;text-align:right;min-height:60px;margin-top:16px;color:rgba(200,169,126,.7);line-height:1.8;direction:rtl;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>تنظيف Firebase — HYD</h1>
+  <p>هذه الصفحة تحذف البيانات القديمة والأقسام المعطلة مثل <strong>hahahaha</strong> مباشرة من Firebase</p>
+  <button class="btn r" onclick="nukeAll()">مسح كل الأقسام والأصناف</button>
+  <button class="btn g" onclick="importHYD()">استيراد منيو HYD الكامل (24 صنف)</button>
+  <button class="btn b" onclick="window.location.href='admin.html'">العودة للإدارة</button>
+  <div id="log">جاهز...</div>
+</div>
+<script type="module">
+import{initializeApp}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import{getDatabase,ref,set,push,onValue}from'https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js';
+const app=initializeApp({
+  apiKey:"AIzaSyAwsMz1o0K1VF1Up51cyEEi6ISpzFQdoos",
+  authDomain:"hyd1-1d851.firebaseapp.com",projectId:"hyd1-1d851",
+  databaseURL:"https://hyd1-1d851-default-rtdb.firebaseio.com",
+  storageBucket:"hyd1-1d851.firebasestorage.app",
+  messagingSenderId:"236279279080",appId:"1:236279279080:web:0c1af40e422ebe84b5085d"
+});
+const db=getDatabase(app);
+const log=m=>{document.getElementById('log').innerHTML=m+'<br/>'+document.getElementById('log').innerHTML;};
+
+window.nukeAll=async()=>{
+  if(!confirm('حذف كل الأقسام والأصناف من Firebase نهائياً؟'))return;
+  try{
+    log('جاري الحذف...');
+    await set(ref(db,'categories'),null);
+    log('✓ تم حذف الأقسام');
+    await set(ref(db,'items'),null);
+    log('✓ تم حذف الأصناف');
+    log('✅ اكتمل الحذف — اضغط استيراد المنيو');
+  }catch(e){log('خطأ: '+e.message);}
+};
+
+window.importHYD=async()=>{
+  if(!confirm('إضافة منيو HYD الكامل (4 أقسام + 24 صنف)؟'))return;
+  try{
+    log('جاري الاستيراد...');
+    const catDefs=[
+      {nameAr:'القهوة المقطرة',nameEn:'Filter Coffee',display:'grid-3',order:0},
+      {nameAr:'المشروبات الباردة',nameEn:'Cold Drinks',display:'grid-3',order:1},
+      {nameAr:'المشروبات الساخنة',nameEn:'Hot Drinks',display:'grid-3',order:2},
+      {nameAr:'الحلويات',nameEn:'Desserts',display:'grid-3',order:3},
+    ];
+    const ids={};
+    for(const cat of catDefs){
+      const r=push(ref(db,'categories'));
+      await set(r,{...cat,id:r.key,icon:'',imgURL:'',visible:true});
+      ids[cat.nameAr]=r.key;
+      log('✓ قسم: '+cat.nameAr);
+    }
+    const itemDefs=[
+      {nameAr:'قهوة اليوم بارد',nameEn:'Cold Brew',basePrice:12,cat:'القهوة المقطرة'},
+      {nameAr:'قهوة اليوم حار',nameEn:'Hot Brew',basePrice:12,cat:'القهوة المقطرة'},
+      {nameAr:'V60 بارد',nameEn:'V60 Cold',basePrice:17,cat:'القهوة المقطرة'},
+      {nameAr:'V60 حار',nameEn:'V60 Hot',basePrice:17,cat:'القهوة المقطرة'},
+      {nameAr:'ايس امريكانو',nameEn:'Iced Americano',basePrice:13,cat:'المشروبات الباردة'},
+      {nameAr:'الفريدو',nameEn:'Freddo',basePrice:13,cat:'المشروبات الباردة'},
+      {nameAr:'ايس لاتيه',nameEn:'Iced Latte',basePrice:15,cat:'المشروبات الباردة'},
+      {nameAr:'ايس سبانيش',nameEn:'Iced Spanish',basePrice:17,cat:'المشروبات الباردة'},
+      {nameAr:'ايس ماتشا',nameEn:'Iced Matcha',basePrice:17,cat:'المشروبات الباردة'},
+      {nameAr:'ايس كركديه',nameEn:'Iced Hibiscus',basePrice:16,cat:'المشروبات الباردة'},
+      {nameAr:'إسبريسو',nameEn:'Espresso',basePrice:11,cat:'المشروبات الساخنة'},
+      {nameAr:'امريكانو',nameEn:'Americano',basePrice:13,cat:'المشروبات الساخنة'},
+      {nameAr:'مكياتو',nameEn:'Macchiato',basePrice:12,cat:'المشروبات الساخنة'},
+      {nameAr:'كورتادو',nameEn:'Cortado',basePrice:13,cat:'المشروبات الساخنة'},
+      {nameAr:'فلات وايت',nameEn:'Flat White',basePrice:13,cat:'المشروبات الساخنة'},
+      {nameAr:'لاتيه',nameEn:'Latte',basePrice:15,cat:'المشروبات الساخنة'},
+      {nameAr:'كابتشينو',nameEn:'Cappuccino',basePrice:15,cat:'المشروبات الساخنة'},
+      {nameAr:'سبانش لاتيه',nameEn:'Spanish Latte',basePrice:17,cat:'المشروبات الساخنة'},
+      {nameAr:'تشيز إسبريسو',nameEn:'Espresso Cheesecake',basePrice:23,cat:'الحلويات'},
+      {nameAr:'تشيز ريد وايت',nameEn:'Red White Cheesecake',basePrice:23,cat:'الحلويات'},
+      {nameAr:'كوجه',nameEn:'Kouign',basePrice:19,cat:'الحلويات'},
+      {nameAr:'بايتس كندر',nameEn:'Kinder Bites',basePrice:14,cat:'الحلويات'},
+      {nameAr:'بايتس كرانشي',nameEn:'Crunchy Bites',basePrice:14,cat:'الحلويات'},
+      {nameAr:'بايتس سميد',nameEn:'Semolina Bites',basePrice:14,cat:'الحلويات'},
+    ];
+    let ord=0;
+    for(const item of itemDefs){
+      const r=push(ref(db,'items'));
+      await set(r,{nameAr:item.nameAr,nameEn:item.nameEn,basePrice:item.basePrice,
+        categoryId:ids[item.cat],id:r.key,visible:true,order:ord++,currency:'ريال',imgURL:''});
+    }
+    log('✅ اكتمل الاستيراد! '+itemDefs.length+' صنف في 4 أقسام');
+    log('يمكنك العودة للإدارة الآن');
+  }catch(e){log('خطأ: '+e.message);}
+};
+</script>
+</body>
+</html>
